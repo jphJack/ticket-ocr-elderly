@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火车票订单详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e88e5, #42a5f5);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 144px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .journey-section {
+            background: #e3f2fd;
+            padding: 80px 40px;
+            border-bottom: 6px solid #1e88e5;
+        }
+
+        .train-number-top {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .train-number-top .train-number {
+            font-size: 120px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .station {
+            text-align: center;
+        }
+
+        .station .time {
+            font-size: 192px;
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 5px;
+        }
+
+        .station .name {
+            font-size: 112px;
+            color: #333;
+            font-weight: bold;
+            margin-top: -10px;
+        }
+
+        .arrow {
+            font-size: 240px;
+            font-weight: bold;
+            color: #1e88e5;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .duration-below {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .duration-below .duration {
+            font-size: 96px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .date-info {
+            background: white;
+            padding: 50px 80px;
+            border-radius: 20px;
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            border: 6px solid #1e88e5;
+            gap: 100px;
+        }
+
+        .date-info-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .date-info .text {
+            font-size: 88px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .date-info .date {
+            font-size: 115px;
+            font-weight: bold;
+            color: #1565c0;
+        }
+
+        .passenger-section {
+            padding: 80px 40px;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 112px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 50px;
+            text-align: center;
+            border-bottom: 6px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        .passenger-card {
+            background: #fff3e0;
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 30px;
+            border-left: 12px solid #ff9800;
+        }
+
+        .passenger-name {
+            font-size: 112px;
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 30px;
+        }
+
+        .ticket-type {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 72px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .seat-info {
+            font-size: 96px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .id-info {
+            font-size: 72px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .price-section {
+            background: #e8f5e9;
+            padding: 50px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 6px solid #4caf50;
+        }
+
+        .price-label {
+            font-size: 72px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .price-value {
+            font-size: 144px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-top: 15px;
+        }
+
+        .discount {
+            font-size: 72px;
+            color: #ff9800;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .warning-section {
+            background: #ffebee;
+            padding: 60px;
+            margin: 50px;
+            border-radius: 20px;
+            border: 6px solid #e57373;
+        }
+
+        .warning-title {
+            font-size: 84px;
+            font-weight: bold;
+            color: #c62828;
+            margin-bottom: 30px;
+        }
+
+        .warning-text {
+            font-size: 72px;
+            color: #b71c1c;
+            line-height: 1.8;
+            font-weight: bold;
+        }
+
+        .status-section {
+            padding: 60px;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .status {
+            font-size: 112px;
+            font-weight: bold;
+            color: #ff9800;
+        }
+
+        .footer {
+            padding: 80px 40px;
+            background: #eceff1;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 72px;
+            color: #666;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>火车票订单</h1>
+        </div>
+
+        <div class="journey-section">
+            <div class="train-number-top">
+                <div class="train-number">K1613次列车</div>
+            </div>
+
+            <div class="time-display">
+                <div class="station">
+                    <div class="time">23:13</div>
+                    <div class="name">衡水</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="station">
+                    <div class="time">06:53</div>
+                    <div class="name">徐州</div>
+                </div>
+            </div>
+
+            
+            <div class="duration-below">
+                <div class="duration">历时 7小时40分钟</div>
+            </div>
+            
+
+            <div class="date-info">
+                <div class="date-info-item">
+                    <div class="text">发车时间</div>
+                    <div class="date">2月26日</div>
+                    <div class="date">23:13</div>
+                    <div class="date">星期四</div>
+                </div>
+                <div class="date-info-item">
+                    <div class="text">到达时间</div>
+                    <div class="date">2月27日</div>
+                    <div class="date">06:53</div>
+                    <div class="date">星期五</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="passenger-section">
+            <div class="section-title">乘客信息</div>
+            
+            <div class="passenger-card">
+                <div class="passenger-name">金鹏皓</div>
+                <div class="ticket-type">学生票</div>
+                <div class="seat-info">硬卧 · 03车厢 · 05号上铺</div>
+                <div class="id-info">中国居民身份证</div>
+                
+                <div class="price-section">
+                    <div class="price-label">票价</div>
+                    <div class="price-value">¥ 95.6</div>
+                    
+                    <div class="discount">学生票优惠</div>
+                    
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="warning-section">
+            <div class="warning-title">⚠️ 重要提醒</div>
+            <div class="warning-text">
+                您购买的是学生票，请务必随身携带学生证凭证乘车，<br>
+                以便铁路工作人员在车站和列车上核验。
+            </div>
+        </div>
+        
+
+        <div class="status-section">
+            <div class="status">🔄 改签票 · 车票当日当次有效</div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">订单信息查询有效期为30天</div>
+        </div>
+    </div>
+</body>
+</html>
