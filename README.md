@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/yourusername/ticket-ocr?style=social)](https://github.com/yourusername/ticket-ocr)
+[![Stars](https://img.shields.io/github/stars/jphJack/ticket-ocr-elderly?style=social)](https://github.com/jphJack/ticket-ocr-elderly)
 
 > 🎯 专为老年人设计的火车票信息识别工具，自动识别火车票截图并生成大字体HTML页面
 
@@ -15,15 +15,7 @@
 - 🎨 **美观界面** - 现代化卡片式设计，信息一目了然
 - 📄 **一键生成** - 上传图片即可生成HTML文件
 
-## 📸 效果展示
-
-### 输入：火车票截图
-![输入示例](docs/input_example.jpg)
-
-### 输出：大字体HTML页面
-![输出示例](docs/output_example.png)
-
-## 🛠️ 识别信息
+## ️ 识别信息
 
 | 信息类型 | 说明 |
 |----------|------|
@@ -49,8 +41,8 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/yourusername/ticket-ocr.git
-cd ticket-ocr
+git clone https://github.com/jphJack/ticket-ocr-elderly.git
+cd ticket-ocr-elderly
 
 # 安装依赖
 pip install -r requirements.txt
@@ -98,7 +90,7 @@ python src/main.py photo/your_ticket.jpg -o output/my_ticket.html
 ## 📁 项目结构
 
 ```
-ticket-ocr/
+ticket-ocr-elderly/
 ├── src/                        # 源代码目录
 │   ├── ocr_recognizer.py       # OCR识别模块
 │   ├── info_parser.py          # 信息解析模块
@@ -111,6 +103,7 @@ ticket-ocr/
 ├── output/                     # 输出目录
 │   └── ticket_order.html       # 生成的HTML文件
 ├── docs/                       # 文档目录
+│   └── FAQ.md                  # 常见问题解答
 ├── requirements.txt            # 依赖列表
 ├── LICENSE                     # 开源许可证
 └── README.md                   # 项目说明
@@ -165,7 +158,7 @@ ticket-ocr/
 
 ## 📮 联系方式
 
-如有问题或建议，欢迎提交 [Issue](https://github.com/yourusername/ticket-ocr/issues)
+如有问题或建议，欢迎提交 [Issue](https://github.com/jphJack/ticket-ocr-elderly/issues)
 
 ---
 
